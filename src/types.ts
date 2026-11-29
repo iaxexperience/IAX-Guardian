@@ -98,3 +98,89 @@ export interface ModeloContrato {
   criadoEm: string;
   atualizadoEm?: string;
 }
+
+// =============================================
+// GUARDIAN SHIELD TYPES
+// =============================================
+
+export interface GuardianSystem {
+  id: string;
+  name: string;
+  slug: string;
+  mode: 'observacao' | 'bloqueio';
+  modeChangedAt: string;
+  modeChangedBy: string | null;
+  apiKeyPrefix: string | null;
+  apiKeyCreatedAt: string | null;
+  apiKeySecondaryPrefix: string | null;
+  apiKeySecondaryCreatedAt: string | null;
+  hmacSecretPrefix: string | null;
+  silentThresholdHours: number;
+  lastEventAt: string | null;
+  lastDecisionAt: string | null;
+  lastKeyRefusedAt: string | null;
+  keyRefusedCount: number;
+  testEmails: string[];
+  retentionDays: number;
+  createdAt: string;
+}
+
+export interface GuardianEvent {
+  id: string;
+  systemId: string;
+  eventType: string;
+  ip: string | null;
+  email: string | null;
+  metadata: Record<string, any>;
+  isTest: boolean;
+  receivedAt: string;
+}
+
+export interface GuardianDecision {
+  id: string;
+  systemId: string;
+  eventId: string | null;
+  decision: string;
+  actions: any[];
+  mode: string;
+  riskScore: number | null;
+  isTest: boolean;
+  issuedAt: string;
+  nonce: string;
+}
+
+export interface GuardianAuditEntry {
+  id: string;
+  systemId: string | null;
+  action: string;
+  details: Record<string, any>;
+  performedBy: string | null;
+  performedAt: string;
+}
+
+export interface GuardianAiEvent {
+  id: string;
+  systemId: string;
+  eventId: string | null;
+  agentId: string | null;
+  channel: string | null;
+  direction: string | null;
+  threat: string;
+  risk: string | null;
+  signals: any[];
+  action: string | null;
+  companyName: string | null;
+  createdAt: string;
+}
+
+export interface GuardianLgpdRequest {
+  id: string;
+  requestType: 'exclusao' | 'acesso' | 'portabilidade';
+  subjectEmail: string;
+  subjectIp: string | null;
+  status: 'pendente' | 'processando' | 'concluido' | 'rejeitado';
+  requestedAt: string;
+  completedAt: string | null;
+  processedBy: string | null;
+  details: Record<string, any>;
+}
